@@ -1,0 +1,13 @@
+{
+    "code-runner.runInTerminal": true,
+    "code-runner.saveAllFilesBeforeRun": true,
+    "code-runner.executorMap": {
+        "csharp": "Clear-Host; cd $workspaceRoot; dotnet build --nologo -v q -clp:ErrorsOnly; if ($?) { cd bin\\Debug\\net10.0; .\\AdventOfCode2026.exe }"
+    },
+    "code-runner.executorMapByFileExtension": {
+        ".cs": "Clear-Host; cd $workspaceRoot; dotnet build --nologo -v q -clp:ErrorsOnly; if ($?) { cd bin\\Debug\\net10.0; .\\AdventOfCode2026.exe }"
+    },
+    "code-runner.executorMapByGlob": {
+        "**/*.cs": "Clear-Host; cd $workspaceRoot; dotnet build --nologo -v q -clp:ErrorsOnly; if ($?) { cd bin\\Debug\\net10.0; .\\AdventOfCode2026.exe }"
+    }
+}
