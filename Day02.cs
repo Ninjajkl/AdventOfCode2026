@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics.Metrics;
 using System.Runtime.InteropServices;
+using System.Text;
 
 namespace AdventOfCode2025
 {
@@ -24,6 +25,8 @@ namespace AdventOfCode2025
         {
             string RawInput = File.ReadAllLines(inputName)[0];
 
+            //optimal order rvbgyo
+
             Dictionary<char, int> counts = new();
             foreach (char c in RawInput)
             {
@@ -33,9 +36,25 @@ namespace AdventOfCode2025
                 }
                 counts[c]++;
             }
+
+            StringBuilder optOrder = new();
+
+            List<char> stepOrder = new List<char>()
+            {
+                'r', 'v', 'b', 'g', 'y', 'o'
+            };
+
+            foreach (char c in stepOrder)
+            {
+                if (!counts.Keys.Contains(c))
+                {
+                    continue;
+                }
+                optOrder.Append(new string(c, counts[c]));
+            }
             
 
-            return "";
+            return CalcDistance(optOrder.ToString()).ToString();
         }
 
         public long CalcDistance(string RawInput)
